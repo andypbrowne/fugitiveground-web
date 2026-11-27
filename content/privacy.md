@@ -1,13 +1,13 @@
 ---
 title: Privacy
 description: How Fugitive Ground and this site handle location, notifications, journal entries, Insights, and other data.
-date: 2026-10-25
+date: 2026-11-26
 eleventyNavigation:
   key: Privacy
   order: 2
 ---
 
-Last updated 25 October 2026.
+Last updated 26 November 2026.
 
 This page covers the Fugitive Ground iOS app and this website. They are separate. The app does not send your location, journal, or Insights to this site.
 
@@ -26,6 +26,8 @@ Fugitive Ground calculates a daily window from sunset at a place you choose.
 ### Location
 
 Location is optional. If you allow it, the app uses it to calculate sunset where you are. You can also pick a place. The app does not send location to this website or to an analytics service.
+
+A Home Screen widget reads the saved place on this device to show today’s window. It does not send that place anywhere.
 
 The system prompt says: *Fugitive Ground uses your location to calculate the sunset window where you are.*
 

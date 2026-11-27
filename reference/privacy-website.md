@@ -30,7 +30,7 @@ Apple’s stack can evolve. Before final privacy or marketing wording ships, ver
 | Data | Why | Where it goes |
 |---|---|---|
 | Journal entries (text, tags, place name, dates, moon) | Personal record; Insights patterns | Device; user’s iCloud when signed in |
-| Coordinates / timezone for a place | Sunset window, daylight, moon | Device; with the entry / saved place |
+| Coordinates / timezone for a place | Sunset window, daylight, moon, Home Screen widget | Device; with the entry / saved place. The widget reads that saved place on device and does not send it anywhere |
 | Device location (optional) | Current place when following GPS | Device; not sent to FG servers |
 | Notifications | Window start reminders | Local scheduling on device |
 | Insights Theme / continuity lines | Patterns from the user’s own notes | Computed on device; cache on device; not on the FG website |
@@ -75,7 +75,7 @@ Current in-app anchors (keep website and store copy consistent with these):
 
 - **Place:** Users choose a place for Today and journal entries. Search can keep a specific name; current location reverse-geocodes to a quieter city-level label. Last place is remembered.
 - **Window:** Daily practice is the two hours around sunset at the chosen place.
-- **Export:** Journal can export as Markdown on device; that is user-initiated, not a FG server upload.
+- **Export:** Journal can export as Markdown on device; that is user-initiated, not a FG server upload. When Insights are on, the export also includes the on-device Theme readings; the file goes wherever the user shares it.
 
 ---
 
