@@ -1,4 +1,4 @@
-import { getTimes } from "/js/suncalc.js";
+import { getTimes, getMoonIllumination } from "/js/suncalc.js";
 
 const HOUR = 60 * 60 * 1000;
 const NO_SUNSET = "No sunset at this location on this date";
@@ -9,21 +9,38 @@ const FORMULAS = {
 	end: "sunset + 1h",
 };
 
+// Same eight phases, order, and bucketing as the app's MoonPhase enum.
+const MOON_PHASES = [
+	{ file: "MoonNew", name: "New moon" },
+	{ file: "MoonWaxingCrescent", name: "Waxing crescent" },
+	{ file: "MoonFirstQuarter", name: "First quarter" },
+	{ file: "MoonWaxingGibbous", name: "Waxing gibbous" },
+	{ file: "MoonFull", name: "Full moon" },
+	{ file: "MoonWaningGibbous", name: "Waning gibbous" },
+	{ file: "MoonLastQuarter", name: "Last quarter" },
+	{ file: "MoonWaningCrescent", name: "Waning crescent" },
+];
+
 const dateEl = document.querySelector("[data-window-date]");
 const status = document.querySelector("[data-window-status]");
 const live = document.querySelector("[data-window-live]");
 const startEl = document.querySelector("[data-window-start]");
 const sunsetEl = document.querySelector("[data-window-sunset]");
 const endEl = document.querySelector("[data-window-end]");
+const startLabelEl = document.querySelector("[data-window-start-label]");
+const endLabelEl = document.querySelector("[data-window-end-label]");
 const button = document.querySelector("[data-window-locate]");
 const hintEl = document.querySelector("[data-window-hint]");
 const placeRow = document.querySelector("[data-window-place-row]");
 const placeEl = document.querySelector("[data-window-place]");
+const moonEl = document.querySelector("[data-window-moon]");
 
 let dayWindow = null;
 let tickId = 0;
 let lastPhase = "";
 let placeRequest = 0;
+
+showMoon(new Date());
 
 if (button && dateEl && status && live && startEl && sunsetEl && endEl && hintEl && placeRow && placeEl) {
 	showDate(new Date());
@@ -76,6 +93,7 @@ function onPosition(position) {
 	sunsetEl.textContent = formatTime(sunset);
 	endEl.textContent = formatTime(end);
 	showDate(sunset);
+	showMoon(sunset);
 	startTicking();
 }
 
@@ -153,11 +171,22 @@ function clearWindow() {
 	stopTicking();
 	dayWindow = null;
 	lastPhase = "";
+	setTimeLabels("before");
 	showDate(new Date());
+	showMoon(new Date());
 }
 
 function showDate(date) {
 	dateEl.textContent = formatDate(date);
+}
+
+function showMoon(date) {
+	if (!moonEl) return;
+	const { phase } = getMoonIllumination(date);
+	const index = Math.round(phase * 8) % 8;
+	const moon = MOON_PHASES[index] ?? MOON_PHASES[0];
+	moonEl.src = `/img/moon/${moon.file}.png`;
+	moonEl.alt = `${moon.name}`;
 }
 
 function startTicking() {
@@ -179,6 +208,7 @@ function renderState() {
 	const now = new Date();
 	const { start, end, times } = dayWindow;
 	const kind = windowKind(now, start, end);
+	setTimeLabels(kind);
 	const remaining = kind === "before"
 		? formatCountdown(start.getTime() - now.getTime())
 		: formatCountdown(end.getTime() - now.getTime());
@@ -206,6 +236,11 @@ function windowKind(now, start, end) {
 	if (now < start) return "before";
 	if (now <= end) return "during";
 	return "after";
+}
+
+function setTimeLabels(kind) {
+	if (startLabelEl) startLabelEl.textContent = kind === "after" ? "Started" : "Start";
+	if (endLabelEl) endLabelEl.textContent = kind === "after" ? "Ended" : "End";
 }
 
 function phaseAnnouncement(kind, now, start, times) {

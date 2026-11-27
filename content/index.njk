@@ -6,97 +6,164 @@ eleventyNavigation:
   order: 1
 ---
 <article class="home">
-	<h1>A time and place each day</h1>
-	<p class="lede">Fugitive Ground is a time and place everyday beginning one hour before sunset and ending one hour after sunset wherever you are. The shifting light marks place, transience, and the edge of day.</p>
 
-	<section class="window-card" aria-label="The daily window">
-		<p class="window-card__date" data-window-date>{{ helpers.weekdayDate() }}</p>
-		<p class="window-card__status" data-window-status>The two hours around sunset</p>
-		<p class="visually-hidden" data-window-live aria-live="polite"></p>
-		<dl class="window-card__times">
-			<div>
-				<dt>Start</dt>
-				<dd data-window-start>Sunset −1 hour</dd>
+	<section class="section section--hero" aria-labelledby="hero-title">
+		<div class="section__inner hero__inner">
+			<div class="hero__copy">
+				<h1 id="hero-title">A time and place each day</h1>
+				<p class="lede">Fugitive Ground is a time and place everyday beginning one hour before sunset and ending one hour after sunset wherever you are. The shifting light marks place, transience, and the edge of day.</p>
+				{% set appleIcon %}<svg class="store-link__icon" viewBox="0 0 384 512" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>{% endset %}
+				{% if app.appStoreURL %}
+				<p><a class="store-link" href="{{ app.appStoreURL }}" aria-label="Download on the App Store">{{ appleIcon | safe }}<span>Download</span></a></p>
+				{% else %}
+				<p class="store-link store-link--soon">{{ appleIcon | safe }}<span>Download</span></p>
+				<p class="store-soon">Coming soon on the App Store</p>
+				{% endif %}
 			</div>
-			<div>
-				<dt>Sunset</dt>
-				<dd data-window-sunset>Sunset</dd>
-			</div>
-			<div>
-				<dt>End</dt>
-				<dd data-window-end>Sunset +1 hour</dd>
-			</div>
-		</dl>
-		<button type="button" class="window-card__action" data-window-locate aria-describedby="window-hint">Use my location</button>
-		<p class="window-card__hint" id="window-hint" data-window-hint>Real-time data, just like the app</p>
-		<p class="window-card__place" data-window-place-row hidden>
-			<svg class="window-card__place-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-				<path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
-			</svg>
-			<span data-window-place></span>
-		</p>
-	</section>
 
-	{% if app.appStoreURL %}
-	<p><a class="store-link" href="{{ app.appStoreURL }}"> Download on the App Store</a></p>
-	{% else %}
-	<p class="store-link"> Download on the App Store</p>
-	<p class="store-soon" style="font-size: smaller;">Coming soon on the AppleApp Store</p>
-	{% endif %}
-
-	<section class="showcase">
-		<h2 class="visually-hidden">Features</h2>
-		<div class="showcase__tabs" role="radiogroup" aria-label="Features">
-			<label class="showcase__tab">
-				<input class="showcase__input" id="feature-sun" type="radio" name="feature" value="sun" checked>
-				<span class="showcase__mark" aria-hidden="true"></span>
-				<span class="showcase__title">A place in time</span>
-				<span class="showcase__detail">Light shifts as day flees towards night</span>
-			</label>
-			{# <label class="showcase__tab">
-				<input class="showcase__input" id="feature-detail" type="radio" name="feature" value="detail">
-				<span class="showcase__mark" aria-hidden="true"></span>
-				<span class="showcase__title">The moon tonight</span>
-				<span class="showcase__detail">Awareness of place, and the changing nature of time</span>
-			</label> #}
-			<label class="showcase__tab">
-				<input class="showcase__input" id="feature-journal" type="radio" name="feature" value="journal">
-				<span class="showcase__mark" aria-hidden="true"></span>
-				<span class="showcase__title">Journal entries from the two hours</span>
-				<span class="showcase__detail">A practice of awareness, on this device, the data is yours only</span>
-			</label>
-			<label class="showcase__tab">
-				<input class="showcase__input" id="feature-entry" type="radio" name="feature" value="entry">
-				<span class="showcase__mark" aria-hidden="true"></span>
-				<span class="showcase__title">What you notice</span>
-				<span class="showcase__detail">Frame the everyday at the edge of day</span>
-			</label>
-		</div>
-		<div class="showcase__stage">
-			<figure class="showcase__frame" data-panel="sun">
-				<img src="/img/fg-01.png" alt="The Fugitive Ground time card with start, sunset, and end" width="456" height="942" fetchpriority="high" eleventy:ignore>
-			</figure>
-			<figure class="showcase__frame" data-panel="detail">
-				<img src="/img/fg-02.png" alt="Expanded moon phase and times on the time card" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
-			</figure>
-			<figure class="showcase__frame" data-panel="journal">
-				<img src="/img/fg-03.png" alt="A private journal list of entries on the device" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
-			</figure>
-			<figure class="showcase__frame" data-panel="entry">
-				<img src="/img/fg-04.png" alt="A journal entry with date, place, and a note" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
-			</figure>
+			<section class="window-card" aria-label="The daily window">
+				<div class="window-card__head">
+					<div class="window-card__heading">
+						<p class="window-card__date" data-window-date>{{ helpers.weekdayDate() }}</p>
+						<p class="window-card__status" data-window-status>The two hours around sunset</p>
+						<p class="visually-hidden" data-window-live aria-live="polite"></p>
+					</div>
+					<img class="window-card__moon" data-window-moon src="/img/moon/MoonFull.png" alt="" width="546" height="546" eleventy:ignore>
+				</div>
+				<dl class="window-card__times">
+					<div>
+						<dt data-window-start-label>Start</dt>
+						<dd data-window-start>Sunset −1 hour</dd>
+					</div>
+					<div>
+						<dt>Sunset</dt>
+						<dd data-window-sunset>Sunset</dd>
+					</div>
+					<div>
+						<dt data-window-end-label>End</dt>
+						<dd data-window-end>Sunset +1 hour</dd>
+					</div>
+				</dl>
+				<button type="button" class="window-card__action" data-window-locate aria-describedby="window-hint">Use my location</button>
+				<p class="window-card__hint" id="window-hint" data-window-hint>Real-time data, just like the app</p>
+				<p class="window-card__place" data-window-place-row hidden>
+					<svg class="window-card__place-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+						<path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
+					</svg>
+					<span data-window-place></span>
+				</p>
+			</section>
 		</div>
 	</section>
 
-	<section class="note">
-		<h2>Origins</h2>
-		<p>The name and practice started as a collaboration in 2014. <a href="https://andypbrowne.com/blog/fugitive-ground/">A short note from then</a> is on Andy’s site. This iOS app is a later form of the same window: one place, two hours, the edge of day.</p>
-		<ul class="credits">
-			<li>Inconsolata typeface</li>
-			<li>SunCalc by Vladimir Agafonkin</li>
-			<li>NASA moon phase art and descriptions</li>
-			<li>MapKit</li>
-		</ul>
+	<section class="section section--photo panel panel--afternoon" aria-labelledby="what-title">
+		<img class="panel__media" src="/img/photos/city-sunset.jpg" alt="The sun setting straight down a city avenue between tall buildings" width="2000" height="1333" sizes="100vw" fetchpriority="low" eleventy:ignore>
+		<div class="panel__scrim"></div>
+		<div class="section__inner panel__content">
+			<h2 id="what-title" class="prose-lead">Fugitive Ground is the two hours around sunset, wherever you are.</h2>
+			<p class="prose">It starts one hour before the sun sets and ends one hour after. The light is leaving, and you are in a particular place while it goes.</p>
+			{# <p class="prose prose--aside">That is enough for most people.</p> #}
+		</div>
 	</section>
+
+	<section class="section words" aria-labelledby="words-title">
+		<div class="section__inner">
+			<h2 id="words-title" class="section__eyebrow">Why those words</h2>
+			<div class="words__grid">
+				<div class="word">
+					<p class="word__name">Fugitive <span class="word__pron">/ˈfyo͞ojədiv/</span></p>
+					<p class="prose">The time. It means fleeting, passing, hard to keep: vanish, fade, evaporate, momentary. The setting sun is the image. Day is leaving, and the light keeps changing while it does. The window is the same length every day and never the same light twice.</p>
+				</div>
+				<div class="word">
+					<p class="word__name">Ground <span class="word__pron">/ground/</span></p>
+					<p class="prose">The place. Soil, field, site, neighborhood, the spot you are actually standing. It is also a base: something to stand on while the light moves. The practice can happen anywhere. The ground is whatever ground you are on when the window opens.</p>
+				</div>
+			</div>
+			<p class="prose-lead words__together">Together they name a place that does not stay: a place in time. The shifting light marks where you are, that the moment will not hold, and that you are at the edge of day.</p>
+		</div>
+	</section>
+
+	<section class="section section--photo panel panel--golden" aria-hidden="true">
+		<img class="panel__media panel__media--tall" src="/img/photos/city-dusk.jpg" alt="" width="2000" height="1333" sizes="100vw" loading="lazy" eleventy:ignore>
+	</section>
+
+	<section class="section practice" aria-labelledby="practice-title">
+		<div class="section__inner practice__grid">
+			<div class="practice__copy">
+				<h2 id="practice-title" class="section__eyebrow">The practice</h2>
+				<p class="prose-lead">The point is to notice.</p>
+				<p class="prose">Walk, sit, make something, write, or be with other people. A few minutes counts. The journal is a record of that attention: place, weather, light, season, the sun and the moon.</p>
+			</div>
+			<div class="practice__art" aria-hidden="true">
+				<svg class="solar" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<line class="solar__baseline" x1="24" y1="210" x2="336" y2="210" />
+					<path class="solar__arc" pathLength="1" d="M46 72 C 104 106, 176 150, 288 196" />
+					<circle class="solar__glow" cx="176" cy="150" r="30" />
+					<circle class="solar__dot solar__dot--1" cx="46" cy="72" r="5" />
+					<circle class="solar__dot solar__dot--2" cx="104" cy="106" r="7.5" />
+					<circle class="solar__sun" cx="176" cy="150" r="17" />
+					<circle class="solar__sunset" cx="288" cy="196" r="14" />
+				</svg>
+			</div>
+		</div>
+	</section>
+
+	<section class="section showcase" aria-labelledby="features-title">
+		<div class="section__inner section__inner--flush-bottom showcase__inner">
+			<h2 id="features-title" class="visually-hidden">Features</h2>
+			<div class="showcase__tabs" role="radiogroup" aria-label="Features">
+				<label class="showcase__tab">
+					<input class="showcase__input" id="feature-sun" type="radio" name="feature" value="sun" checked>
+					<span class="showcase__mark" aria-hidden="true"></span>
+					<span class="showcase__title">A place in time</span>
+					<span class="showcase__detail">Light shifts as day flees towards night</span>
+				</label>
+				<label class="showcase__tab">
+					<input class="showcase__input" id="feature-journal" type="radio" name="feature" value="journal">
+					<span class="showcase__mark" aria-hidden="true"></span>
+					<span class="showcase__title">Journal entries from the two hours</span>
+					<span class="showcase__detail">A practice of awareness, on this device, the data is yours only</span>
+				</label>
+				<label class="showcase__tab">
+					<input class="showcase__input" id="feature-entry" type="radio" name="feature" value="entry">
+					<span class="showcase__mark" aria-hidden="true"></span>
+					<span class="showcase__title">What you notice</span>
+					<span class="showcase__detail">Frame the everyday at the edge of day</span>
+				</label>
+			</div>
+			<div class="showcase__stage">
+				<figure class="showcase__frame" data-panel="sun">
+					<img src="/img/fg-01.png" alt="The Fugitive Ground time card with start, sunset, and end" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+				</figure>
+				<figure class="showcase__frame" data-panel="detail">
+					<img src="/img/fg-02.png" alt="Expanded moon phase and times on the time card" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+				</figure>
+				<figure class="showcase__frame" data-panel="journal">
+					<img src="/img/fg-03.png" alt="A private journal list of entries on the device" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+				</figure>
+				<figure class="showcase__frame" data-panel="entry">
+					<img src="/img/fg-04.png" alt="A journal entry with date, place, and a note" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--photo panel panel--night" aria-labelledby="origins-title">
+		<img class="panel__media" src="/img/photos/city-night.jpg" alt="A city skyline at night glittering with lights under a deep blue sky" width="2000" height="1333" sizes="100vw" loading="lazy" eleventy:ignore>
+		<div class="panel__scrim panel__scrim--night"></div>
+		<div class="section__inner panel__content note">
+			<h2 id="origins-title" class="section__eyebrow">Origins</h2>
+			<p class="prose">The name and practice started as a collaboration in 2014. <a href="https://andypbrowne.com/blog/fugitive-ground/">A short note from then</a> is on Andy’s site. This iOS app is a later form of the same window: one place, two hours, the edge of day.</p>
+			<p class="prose">The older project also imagined shared events and making things together. The app keeps the personal version of that: a daily window, and notes from it.</p>
+			<ul class="credits">
+				<li>Inconsolata typeface</li>
+				<li>Newsreader typeface</li>
+				<li>SunCalc by Vladimir Agafonkin</li>
+				<li>NASA moon phase art and descriptions</li>
+				<li>MapKit</li>
+			</ul>
+		</div>
+	</section>
+
 </article>
 <script type="module" src="/js/window-card.js"></script>

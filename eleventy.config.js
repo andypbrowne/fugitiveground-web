@@ -17,6 +17,10 @@ export default async function (eleventyConfig) {
 		"./node_modules/suncalc/index.js": "/js/suncalc.js",
 		"./node_modules/@fontsource-variable/inconsolata/files/inconsolata-latin-wdth-normal.woff2":
 			"/fonts/Inconsolata-Variable.woff2",
+		"./node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2":
+			"/fonts/Newsreader-Variable.woff2",
+		"./node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2":
+			"/fonts/Newsreader-Italic-Variable.woff2",
 	});
 
 	eleventyConfig.addWatchTarget("css/**/*.css");
