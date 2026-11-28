@@ -774,6 +774,10 @@ body:has(.home) header {
 	background: linear-gradient(180deg, #f1e6d6 0%, #ecd5bd 100%);
 }
 
+.words .section__inner {
+	max-width: var(--page-wide);
+}
+
 .words__grid {
 	display: grid;
 	gap: 2.5rem;
@@ -809,6 +813,10 @@ body:has(.home) header {
 .practice {
 	color: #f3eee7;
 	background: linear-gradient(180deg, #7d6170 0%, #3a3248 100%);
+}
+
+.practice__inner {
+	max-width: var(--page-wide);
 }
 
 .practice__grid {
@@ -896,7 +904,6 @@ body:has(.home) header {
 
 /* The swipeable deck of steps (the morph itself is driven by practice-deck.js) */
 .deck__viewport {
-	margin-block-start: 1.5rem;
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
 	scrollbar-width: none;
@@ -928,6 +935,12 @@ body:has(.home) header {
 	gap: 0.6rem;
 	padding-inline: 0.5rem;
 	text-align: center;
+}
+
+.deck__stage {
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
 .deck__title {
@@ -1013,8 +1026,29 @@ body:has(.home) header {
 
 @media (min-width: 48rem) {
 	.deck {
-		max-width: 40rem;
-		margin-inline: auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.deck__copy {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	.deck__slide {
+		text-align: start;
+		padding-inline: 0;
+	}
+
+	.deck__detail {
+		margin: 0;
+	}
+
+	.deck__nav {
+		justify-content: flex-start;
 	}
 }
 
