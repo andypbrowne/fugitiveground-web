@@ -1136,6 +1136,10 @@ body:has(.home) footer a[href]:hover {
 		background: linear-gradient(180deg, #2b2339 0%, #1b1726 100%);
 	}
 
+	.solar__reminder {
+		fill: rgb(243 238 231 / 0.82);
+	}
+
 	.showcase {
 		background: #3c3450;
 	}
