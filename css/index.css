@@ -495,14 +495,16 @@ a.store-link:active {
 }
 
 .showcase__stage {
+	display: grid;
 	min-width: 0;
 	max-height: 32rem;
 	overflow: hidden;
 }
 
 .showcase__frame {
-	display: none;
+	grid-area: 1 / 1;
 	margin: 0;
+	visibility: hidden;
 }
 
 .showcase__frame picture {
@@ -521,7 +523,7 @@ a.store-link:active {
 .showcase:has(#feature-journal:checked) [data-panel="journal"],
 .showcase:has(#feature-entry:checked) [data-panel="entry"],
 .showcase:has(#feature-insights:checked) [data-panel="insights"] {
-	display: block;
+	visibility: visible;
 }
 
 .note {
