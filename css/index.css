@@ -515,7 +515,8 @@ a.store-link:active {
 .showcase:has(#feature-sun:checked) [data-panel="sun"],
 .showcase:has(#feature-detail:checked) [data-panel="detail"],
 .showcase:has(#feature-journal:checked) [data-panel="journal"],
-.showcase:has(#feature-entry:checked) [data-panel="entry"] {
+.showcase:has(#feature-entry:checked) [data-panel="entry"],
+.showcase:has(#feature-insights:checked) [data-panel="insights"] {
 	display: block;
 }
 
@@ -529,14 +530,29 @@ a.store-link:active {
 }
 
 .credits {
-	margin: 1.5rem 0 0;
+	margin: 0;
 	padding: 0;
-	color: var(--color-muted);
+	list-style: none;
+	color: inherit;
+}
+
+.credits li + li {
+	margin-block-start: 0.35rem;
 }
 
 footer {
+	display: grid;
+	gap: 1.75rem;
+	align-items: start;
 	color: var(--color-muted);
 	padding-block: 1.5rem 2.5rem;
+}
+
+@media (min-width: 48rem) {
+	footer {
+		grid-template-columns: 1fr 1fr;
+		column-gap: 3rem;
+	}
 }
 
 footer p {
@@ -1075,11 +1091,6 @@ body:has(.home) header {
 	text-underline-offset: 0.2em;
 }
 
-.origins .credits {
-	list-style: none;
-	color: rgb(245 240 233 / 0.72);
-}
-
 /* Download button "coming soon" state */
 .store-link--soon {
 	cursor: default;
@@ -1098,7 +1109,7 @@ body:has(.home) footer {
 	background: #16131d;
 	color: rgb(236 231 225 / 0.68);
 	padding-block: 3rem 3.5rem;
-	padding-inline: max(var(--space), calc((100% - var(--page-width)) / 2));
+	padding-inline: max(var(--space), calc((100% - var(--page-wide)) / 2));
 }
 
 body:has(.home) footer a[href] {
