@@ -786,10 +786,10 @@ body:has(.home) header {
 	}
 }
 
-/* --- Fugitive / Ground (golden hour) --- */
+/* --- Fugitive / Ground (first dusk) --- */
 .words {
 	color: var(--color-ink);
-	background: linear-gradient(180deg, #e2a64c 0%, #d4943e 100%);
+	background: linear-gradient(180deg, #d4b0a4 0%, #c4948c 100%);
 }
 
 .words .section__inner {
@@ -1131,7 +1131,7 @@ body:has(.home) footer a[href]:hover {
 	}
 
 	.words {
-		background: linear-gradient(180deg, #6b4e32 0%, #5a4028 100%);
+		background: linear-gradient(180deg, #4a3838 0%, #3d2e30 100%);
 	}
 
 	.practice {

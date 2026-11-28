@@ -59,7 +59,7 @@ eleventyNavigation:
 	<section class="section what" aria-labelledby="what-title">
 		<div class="section__inner what__grid">
 			<div class="what__copy">
-				<h2 id="what-title" class="prose-lead">It is the two hours around sunset, wherever you are.</h2>
+				<h2 id="what-title" class="prose-lead">It is the two hours around sunset</h2>
 				<p class="prose">It starts one hour before the sun sets and ends one hour after. The light is leaving, and you are in a particular place while it goes.</p>
 			</div>
 			<div class="what__art" aria-hidden="true">
@@ -69,8 +69,10 @@ eleventyNavigation:
 							<rect x="0" y="0" width="360" height="168" />
 						</clipPath>
 					</defs>
-					<circle class="sunmark__glow" cx="180" cy="120" r="56" clip-path="url(#sunmark-sky)" />
-					<circle class="sunmark__sun" cx="180" cy="120" r="30" />
+					<g clip-path="url(#sunmark-sky)">
+						<circle class="sunmark__glow" cx="180" cy="120" r="56" />
+						<circle class="sunmark__sun" cx="180" cy="120" r="30" />
+					</g>
 					<line class="sunmark__horizon" x1="28" y1="168" x2="332" y2="168" />
 				</svg>
 			</div>
@@ -101,7 +103,7 @@ eleventyNavigation:
 		<div class="section__inner practice__inner">
 			<div class="practice__intro">
 				<h2 id="practice-title" class="section__eyebrow">The practice</h2>
-				<p class="prose-lead">The point is to notice.</p>
+				<p class="prose-lead">The point is to notice</p>
 			</div>
 
 			<div class="deck" data-deck>
@@ -138,7 +140,7 @@ eleventyNavigation:
 					<ol class="deck__track">
 						<li class="deck__slide" aria-roledescription="slide" aria-label="1 of 4">
 							<h3 class="deck__title">Two hours around sunset</h3>
-							<p class="deck__detail">A window opens one hour before sunset and closes one hour after, wherever you are.</p>
+							<p class="deck__detail">A window opens one hour before sunset and closes one hour after</p>
 						</li>
 						<li class="deck__slide" aria-roledescription="slide" aria-label="2 of 4">
 							<h3 class="deck__title">While the light changes</h3>
