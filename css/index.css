@@ -193,7 +193,7 @@ header {
 
 .home-link .mark {
 	flex-shrink: 0;
-	width: 6.5rem;
+	width: 4rem;
 	height: auto;
 	display: block;
 }
