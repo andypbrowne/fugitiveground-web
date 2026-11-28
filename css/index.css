@@ -403,7 +403,7 @@ a.store-link:active {
 	margin: 0;
 	padding: 0;
 	color: #ebe7e0;
-	background: #201d29;
+	background: #4e4460;
 }
 
 .showcase__inner {
@@ -1137,7 +1137,7 @@ body:has(.home) footer a[href]:hover {
 	}
 
 	.showcase {
-		background: #17141f;
+		background: #3c3450;
 	}
 
 	body:has(.home),
