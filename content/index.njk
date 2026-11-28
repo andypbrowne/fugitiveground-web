@@ -187,6 +187,12 @@ eleventyNavigation:
 					<span class="showcase__detail">Light shifts as day flees towards night</span>
 				</label>
 				<label class="showcase__tab">
+					<input class="showcase__input" id="feature-detail" type="radio" name="feature" value="detail">
+					<span class="showcase__mark" aria-hidden="true"></span>
+					<span class="showcase__title">Sun and moon data</span>
+					<span class="showcase__detail">The day's times, and the moon's phase and place</span>
+				</label>
+				<label class="showcase__tab">
 					<input class="showcase__input" id="feature-entry" type="radio" name="feature" value="entry">
 					<span class="showcase__mark" aria-hidden="true"></span>
 					<span class="showcase__title">What you notice</span>
@@ -202,24 +208,49 @@ eleventyNavigation:
 					<input class="showcase__input" id="feature-insights" type="radio" name="feature" value="insights">
 					<span class="showcase__mark" aria-hidden="true"></span>
 					<span class="showcase__title">Insights from the entries</span>
-					<span class="showcase__detail">Recurring places, tags, and a short reading. They appear in Journal once there are enough notes, worked out on this device.</span>
+					<span class="showcase__detail">Recurring places, tags, and a short reading. Later, a line that links a new note to an earlier one. They appear in Journal once there are enough notes, worked out on this device.</span>
 				</label>
 			</div>
 			<div class="showcase__stage">
 				<figure class="showcase__frame" data-panel="sun">
-					<img src="/img/fg-01.png" alt="The Fugitive Ground time card with start, sunset, and end" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+					<div class="showcase__device">
+						<picture>
+							<source srcset="/img/fg-01-dark.png" media="(prefers-color-scheme: dark)">
+							<img src="/img/fg-01-light.png" alt="Today's window with start, sunset, and end, the moon, and the daylight chart" width="1206" height="2622" loading="lazy" decoding="async" eleventy:ignore>
+						</picture>
+					</div>
 				</figure>
 				<figure class="showcase__frame" data-panel="detail">
-					<img src="/img/fg-02.png" alt="Expanded moon phase and times on the time card" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+					<div class="showcase__device">
+						<picture>
+							<source srcset="/img/fg-02-dark.png" media="(prefers-color-scheme: dark)">
+							<img src="/img/fg-02-light.png" alt="Moon detail: phase, rise and set, direction, and how far it sits from the horizon" width="1206" height="2622" loading="lazy" decoding="async" eleventy:ignore>
+						</picture>
+					</div>
 				</figure>
 				<figure class="showcase__frame" data-panel="journal">
-					<img src="/img/fg-03.png" alt="A private journal list of entries on the device" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+					<div class="showcase__device">
+						<picture>
+							<source srcset="/img/fg-03-dark.png" media="(prefers-color-scheme: dark)">
+							<img src="/img/fg-03-light.png" alt="A journal list of entries, each with a place, the two hours, tags, and a note" width="1206" height="2622" loading="lazy" decoding="async" eleventy:ignore>
+						</picture>
+					</div>
 				</figure>
 				<figure class="showcase__frame" data-panel="entry">
-					<img src="/img/fg-04.png" alt="A journal entry with date, place, and a note" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+					<div class="showcase__device">
+						<picture>
+							<source srcset="/img/fg-04-dark.png" media="(prefers-color-scheme: dark)">
+							<img src="/img/fg-04-light.png" alt="A journal entry with a note, date, and place" width="1206" height="2622" loading="lazy" decoding="async" eleventy:ignore>
+						</picture>
+					</div>
 				</figure>
 				<figure class="showcase__frame" data-panel="insights">
-					<img src="/img/fg-05.png" alt="Journal Insights: a short reading of the entries, with recurring places and tags" width="456" height="942" loading="lazy" decoding="async" eleventy:ignore>
+					<div class="showcase__device">
+						<picture>
+							<source srcset="/img/fg-05-dark.png" media="(prefers-color-scheme: dark)">
+							<img src="/img/fg-05-light.png" alt="Journal Insights: a short reading of the entries, with counts and the moon phases they fall under" width="1206" height="2622" loading="lazy" decoding="async" eleventy:ignore>
+						</picture>
+					</div>
 				</figure>
 			</div>
 		</div>

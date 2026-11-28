@@ -498,6 +498,7 @@ a.store-link:active {
 	min-width: 0;
 	max-height: 32rem;
 	overflow: hidden;
+	padding-inline: 0.35rem;
 }
 
 .showcase__frame {
@@ -505,11 +506,58 @@ a.store-link:active {
 	margin: 0;
 }
 
-.showcase__frame img {
-	display: block;
+/* iPhone chassis around the screen shots. Sized from the 16 Pro screen (402×874). */
+.showcase__device {
+	position: relative;
+	container-type: inline-size;
 	width: min(100%, 22rem);
-	height: auto;
 	margin-inline: auto;
+	padding: 2.2cqw 2.1cqw;
+	border-radius: 14.2cqw;
+	background:
+		linear-gradient(165deg, #3c3c3e 0%, #1c1c1e 16%, #0a0a0c 46%, #161618 100%);
+	box-shadow:
+		inset 0 0 0 1px rgb(255 255 255 / 0.2),
+		0 1.25rem 2.5rem rgb(0 0 0 / 0.28);
+}
+
+.showcase__device picture,
+.showcase__device img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.showcase__device img {
+	border-radius: 12cqw;
+}
+
+.showcase__device::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: 4.7cqw;
+	left: 50%;
+	width: 28.6cqw;
+	height: 8.4cqw;
+	border-radius: 999px;
+	background: #000;
+	transform: translateX(-50%);
+}
+
+.showcase__device::after {
+	content: "";
+	position: absolute;
+	top: 16cqw;
+	left: -0.55cqw;
+	width: 0.65cqw;
+	height: 7.2cqw;
+	border-radius: 0.4cqw 0 0 0.4cqw;
+	background: #2c2c2e;
+	box-shadow:
+		0 9.2cqw 0 #2c2c2e,
+		0 18.6cqw 0 #2c2c2e,
+		106.5cqw 18.6cqw 0 #2c2c2e;
 }
 
 .showcase:has(#feature-sun:checked) [data-panel="sun"],
