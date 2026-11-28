@@ -56,13 +56,19 @@ eleventyNavigation:
 		</div>
 	</section>
 
-	<section class="section section--photo panel panel--afternoon" aria-labelledby="what-title">
-		<img class="panel__media" src="/img/photos/city-sunset.jpg" alt="The sun setting straight down a city avenue between tall buildings" width="2000" height="1333" sizes="100vw" fetchpriority="low" eleventy:ignore>
-		<div class="panel__scrim"></div>
-		<div class="section__inner panel__content">
-			<h2 id="what-title" class="prose-lead">Fugitive Ground is the two hours around sunset, wherever you are.</h2>
-			<p class="prose">It starts one hour before the sun sets and ends one hour after. The light is leaving, and you are in a particular place while it goes.</p>
-			{# <p class="prose prose--aside">That is enough for most people.</p> #}
+	<section class="section what" aria-labelledby="what-title">
+		<div class="section__inner what__grid">
+			<div class="what__copy">
+				<h2 id="what-title" class="prose-lead">It is the two hours around sunset, wherever you are.</h2>
+				<p class="prose">It starts one hour before the sun sets and ends one hour after. The light is leaving, and you are in a particular place while it goes.</p>
+			</div>
+			<div class="what__art" aria-hidden="true">
+				<svg class="sunmark" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle class="sunmark__glow" cx="180" cy="120" r="56" />
+					<circle class="sunmark__sun" cx="180" cy="120" r="30" />
+					<line class="sunmark__horizon" x1="28" y1="168" x2="332" y2="168" />
+				</svg>
+			</div>
 		</div>
 	</section>
 
@@ -78,32 +84,84 @@ eleventyNavigation:
 					<p class="word__name">Ground <span class="word__pron">/ground/</span></p>
 					<p class="prose">The place. Soil, field, site, neighborhood, the spot you are actually standing. It is also a base: something to stand on while the light moves. The practice can happen anywhere. The ground is whatever ground you are on when the window opens.</p>
 				</div>
+				<div class="word">
+					<p class="prose words__together">Together they name a place that does not stay: a place in time. The shifting light marks where you are, that the moment will not hold, and that you are at the edge of day.</p>
+				</div>
 			</div>
-			<p class="prose-lead words__together">Together they name a place that does not stay: a place in time. The shifting light marks where you are, that the moment will not hold, and that you are at the edge of day.</p>
 		</div>
 	</section>
 
-	<section class="section section--photo panel panel--golden" aria-hidden="true">
-		<img class="panel__media panel__media--tall" src="/img/photos/city-dusk.jpg" alt="" width="2000" height="1333" sizes="100vw" loading="lazy" eleventy:ignore>
-	</section>
-
 	<section class="section practice" aria-labelledby="practice-title">
-		<div class="section__inner practice__grid">
-			<div class="practice__copy">
+		<div class="section__inner practice__inner">
+			<div class="practice__intro">
 				<h2 id="practice-title" class="section__eyebrow">The practice</h2>
 				<p class="prose-lead">The point is to notice.</p>
-				<p class="prose">Walk, sit, make something, write, or be with other people. A few minutes counts. The journal is a record of that attention: place, weather, light, season, the sun and the moon.</p>
 			</div>
-			<div class="practice__art" aria-hidden="true">
-				<svg class="solar" viewBox="0 0 360 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<line class="solar__baseline" x1="24" y1="210" x2="336" y2="210" />
-					<path class="solar__arc" pathLength="1" d="M46 72 C 104 106, 176 150, 288 196" />
-					<circle class="solar__glow" cx="176" cy="150" r="30" />
-					<circle class="solar__dot solar__dot--1" cx="46" cy="72" r="5" />
-					<circle class="solar__dot solar__dot--2" cx="104" cy="106" r="7.5" />
-					<circle class="solar__sun" cx="176" cy="150" r="17" />
-					<circle class="solar__sunset" cx="288" cy="196" r="14" />
-				</svg>
+
+			<div class="deck" data-deck>
+				<div class="deck__stage" aria-hidden="true">
+					<svg class="solar" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<line class="solar__baseline" x1="24" y1="212" x2="336" y2="212" />
+						<path class="solar__arc" pathLength="1" d="M46 80 C 104 112, 176 150, 288 196" />
+						<rect class="solar__card" data-solar-card x="66" y="150" width="228" height="86" rx="16" />
+						<rect class="solar__line solar__line--1" x="84" y="186" width="176" height="8" rx="4" />
+						<rect class="solar__line solar__line--2" x="84" y="202" width="204" height="8" rx="4" />
+						<rect class="solar__line solar__line--3" x="84" y="218" width="132" height="8" rx="4" />
+						<g class="solar__lock" data-solar-lock>
+							<rect x="115" y="190" width="26" height="5" rx="2.5" />
+							<rect x="115" y="201" width="34" height="5" rx="2.5" />
+							<rect x="163" y="190" width="26" height="5" rx="2.5" />
+							<rect x="163" y="201" width="34" height="5" rx="2.5" />
+							<rect x="211" y="190" width="26" height="5" rx="2.5" />
+							<rect x="211" y="201" width="34" height="5" rx="2.5" />
+						</g>
+						<g class="solar__reminder" data-solar-reminder>
+							<rect x="143" y="138" width="92" height="5" rx="2.5" />
+							<rect x="143" y="149" width="64" height="5" rx="2.5" />
+						</g>
+						<circle class="solar__glow" cx="176" cy="150" r="30" />
+						<circle class="solar__dot solar__dot--1" cx="46" cy="80" r="5" />
+						<circle class="solar__dot solar__dot--2" cx="104" cy="112" r="7.5" />
+						<circle class="solar__sun" cx="176" cy="150" r="17" />
+						<rect class="solar__mark" data-solar-mark x="-14" y="-14" width="28" height="28" rx="14" />
+					</svg>
+				</div>
+
+				<div class="deck__viewport" data-deck-viewport tabindex="0" role="group" aria-roledescription="carousel" aria-label="The practice, in four steps">
+					<ol class="deck__track">
+						<li class="deck__slide" aria-roledescription="slide" aria-label="1 of 4">
+							<h3 class="deck__title">Two hours around sunset</h3>
+							<p class="deck__detail">A window opens one hour before sunset and closes one hour after, wherever you are.</p>
+						</li>
+						<li class="deck__slide" aria-roledescription="slide" aria-label="2 of 4">
+							<h3 class="deck__title">While the light changes</h3>
+							<p class="deck__detail">Walk, sit, make, or write. Linger for a few minutes, or for the whole window.</p>
+						</li>
+						<li class="deck__slide" aria-roledescription="slide" aria-label="3 of 4">
+							<h3 class="deck__title">Notes from the window</h3>
+							<p class="deck__detail">Keep a trace of what you notice in your journal. Write in the language you use.</p>
+						</li>
+						<li class="deck__slide" aria-roledescription="slide" aria-label="4 of 4">
+							<h3 class="deck__title">A reminder, and the times</h3>
+							<p class="deck__detail">A reminder for the window, with the day's start, sunset, and end on your lock screen.</p>
+						</li>
+					</ol>
+				</div>
+
+				<div class="deck__nav">
+					<button type="button" class="deck__arrow" data-deck-prev aria-label="Previous step">
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+					</button>
+					<div class="deck__dots" role="tablist" aria-label="Choose a step">
+						<button type="button" class="deck__dot" data-deck-dot="0" role="tab" aria-label="Step 1: Two hours around sunset"></button>
+						<button type="button" class="deck__dot" data-deck-dot="1" role="tab" aria-label="Step 2: While the light changes"></button>
+						<button type="button" class="deck__dot" data-deck-dot="2" role="tab" aria-label="Step 3: Notes from the window"></button>
+						<button type="button" class="deck__dot" data-deck-dot="3" role="tab" aria-label="Step 4: A reminder, and the times"></button>
+					</div>
+					<button type="button" class="deck__arrow" data-deck-next aria-label="Next step">
+						<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+					</button>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -148,16 +206,14 @@ eleventyNavigation:
 		</div>
 	</section>
 
-	<section class="section section--photo panel panel--night" aria-labelledby="origins-title">
-		<img class="panel__media" src="/img/photos/city-night.jpg" alt="A city skyline at night glittering with lights under a deep blue sky" width="2000" height="1333" sizes="100vw" loading="lazy" eleventy:ignore>
-		<div class="panel__scrim panel__scrim--night"></div>
-		<div class="section__inner panel__content note">
+	<section class="section origins" aria-labelledby="origins-title">
+		<div class="section__inner origins__inner">
 			<h2 id="origins-title" class="section__eyebrow">Origins</h2>
 			<p class="prose">The name and practice started as a collaboration in 2014. <a href="https://andypbrowne.com/blog/fugitive-ground/">A short note from then</a> is on Andy’s site. This iOS app is a later form of the same window: one place, two hours, the edge of day.</p>
 			<p class="prose">The older project also imagined shared events and making things together. The app keeps the personal version of that: a daily window, and notes from it.</p>
 			<ul class="credits">
 				<li>Inconsolata typeface</li>
-				<li>Newsreader typeface</li>
+				<li>Valkyrie typeface</li>
 				<li>SunCalc by Vladimir Agafonkin</li>
 				<li>NASA moon phase art and descriptions</li>
 				<li>MapKit</li>
@@ -167,3 +223,4 @@ eleventyNavigation:
 
 </article>
 <script type="module" src="/js/window-card.js"></script>
+<script type="module" src="/js/practice-deck.js"></script>

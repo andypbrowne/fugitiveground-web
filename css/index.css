@@ -8,17 +8,33 @@
 }
 
 @font-face {
-	font-family: Newsreader;
-	src: url("/fonts/Newsreader-Variable.woff2") format("woff2");
-	font-weight: 200 800;
+	font-family: "Valkyrie A";
+	src: url("/fonts/valkyrie_a_regular.woff2") format("woff2");
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: Newsreader;
-	src: url("/fonts/Newsreader-Italic-Variable.woff2") format("woff2");
-	font-weight: 200 800;
+	font-family: "Valkyrie A";
+	src: url("/fonts/valkyrie_a_italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Valkyrie A";
+	src: url("/fonts/valkyrie_a_bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Valkyrie A";
+	src: url("/fonts/valkyrie_a_bold_italic.woff2") format("woff2");
+	font-weight: 700;
 	font-style: italic;
 	font-display: swap;
 }
@@ -26,7 +42,7 @@
 :root {
 	color-scheme: light dark;
 	--font-family: Inconsolata, ui-monospace, monospace;
-	--font-serif: Newsreader, Georgia, "Times New Roman", serif;
+	--font-serif: "Valkyrie A", Georgia, "Times New Roman", serif;
 	--color-brand: #ed2125;
 	--color-ink: #1f1f1f;
 	--color-muted: #5c5c5c;
@@ -705,51 +721,51 @@ body:has(.home) header {
 	}
 }
 
-/* --- Full-bleed photo panels --- */
-.panel {
+/* --- What it is (late day, the lone sun) --- */
+.what {
+	color: var(--color-ink);
+	background: linear-gradient(180deg, #f6efe3 0%, #f1e6d6 100%);
+}
+
+.what__grid {
 	display: grid;
+	gap: 2.5rem;
 	align-items: center;
-	justify-items: stretch;
-	min-height: clamp(26rem, 82vh, 48rem);
-	overflow: clip;
-	isolation: isolate;
-	color: #f5f0e9;
+	max-width: var(--page-wide);
 }
 
-.panel--golden {
-	min-height: clamp(18rem, 64vh, 36rem);
+.what__art {
+	display: flex;
+	justify-content: center;
 }
 
-.panel__media {
-	position: absolute;
-	inset: 0;
-	z-index: -2;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
+.sunmark {
+	width: min(72%, 20rem);
+	height: auto;
+	overflow: visible;
 }
 
-.panel__scrim {
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: linear-gradient(180deg, rgb(18 14 24 / 0.2) 0%, rgb(18 14 24 / 0.55) 68%, rgb(18 14 24 / 0.8) 100%);
+.sunmark__glow {
+	fill: #f6b24a;
+	opacity: 0.24;
 }
 
-.panel__scrim--night {
-	background: linear-gradient(180deg, rgb(8 6 14 / 0.4) 0%, rgb(8 6 14 / 0.72) 100%);
+.sunmark__sun {
+	fill: #ef9f2b;
 }
 
-.panel__content {
-	position: relative;
-	text-align: left;
-	padding-block: 6rem;
+.sunmark__horizon {
+	stroke: currentColor;
+	stroke-opacity: 0.2;
+	stroke-width: 1.5;
+	stroke-linecap: round;
 }
 
-.panel__content a[href] {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
+@media (min-width: 48rem) {
+	.what__grid {
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: 4rem;
+	}
 }
 
 /* --- Fugitive / Ground (golden hour) --- */
@@ -784,7 +800,7 @@ body:has(.home) header {
 
 @media (min-width: 48rem) {
 	.words__grid {
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(3, 1fr);
 		gap: 3.5rem;
 	}
 }
@@ -809,7 +825,7 @@ body:has(.home) header {
 }
 
 .solar {
-	width: min(85%, 24rem);
+	width: min(82%, 23rem);
 	height: auto;
 	overflow: visible;
 }
@@ -819,6 +835,10 @@ body:has(.home) header {
 	stroke: rgb(243 238 231 / 0.22);
 	stroke-width: 1.5;
 	stroke-linecap: round;
+}
+
+.solar__arc {
+	stroke-dasharray: 1;
 }
 
 .solar__glow {
@@ -831,6 +851,11 @@ body:has(.home) header {
 	fill: #fddb6d;
 }
 
+.solar__dot {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
 .solar__dot--1 {
 	opacity: 0.4;
 }
@@ -839,82 +864,157 @@ body:has(.home) header {
 	opacity: 0.72;
 }
 
-.solar__sunset {
+/* The brand mark: the sunset dot that becomes the note rule, then the reminder */
+.solar__mark {
 	fill: #ed2125;
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: translate(288px, 196px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	@supports (animation-timeline: view()) {
-		.solar__arc {
-			stroke-dasharray: 1;
-			stroke-dashoffset: 1;
-			animation: solar-draw linear both;
-			animation-timeline: view();
-			animation-range: entry 5% cover 35%;
-		}
-
-		.solar__glow,
-		.solar__dot,
-		.solar__sun,
-		.solar__sunset {
-			transform-box: fill-box;
-			transform-origin: center;
-			opacity: 0;
-			animation: solar-pop linear both;
-			animation-timeline: view();
-			animation-range: entry 10% cover 40%;
-		}
-
-		.solar__dot--2 {
-			--solar-o: 0.72;
-			animation-range: entry 16% cover 46%;
-		}
-
-		.solar__dot--1 {
-			--solar-o: 0.4;
-			animation-range: entry 22% cover 52%;
-		}
-
-		.solar__sun {
-			--solar-o: 1;
-			animation-range: entry 28% cover 58%;
-		}
-
-		.solar__glow {
-			--solar-o: 0.16;
-			animation-range: entry 28% cover 58%;
-		}
-
-		.solar__sunset {
-			animation-range: entry 38% cover 68%;
-		}
-	}
+/* The journal note (record step), hidden until the morph writes it in */
+.solar__card {
+	fill: rgb(243 238 231 / 0.1);
+	opacity: 0;
 }
 
-@keyframes solar-draw {
-	from {
-		stroke-dashoffset: 1;
-	}
-	to {
-		stroke-dashoffset: 0;
-	}
+.solar__line {
+	fill: rgb(243 238 231 / 0.82);
+	opacity: 0;
 }
 
-@keyframes solar-pop {
-	from {
-		opacity: 0;
-		transform: scale(0.4);
-	}
-	to {
-		opacity: var(--solar-o, 1);
-		transform: scale(1);
-	}
+/* The lock-screen times (white) and reminder lines (ink), the final step */
+.solar__lock {
+	fill: #fff;
+	opacity: 0;
+}
+
+.solar__reminder {
+	fill: rgb(28 24 36 / 0.85);
+	opacity: 0;
+}
+
+/* The swipeable deck of steps (the morph itself is driven by practice-deck.js) */
+.deck__viewport {
+	margin-block-start: 1.5rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+	border-radius: 0.5rem;
+}
+
+.deck__viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.deck__viewport:focus-visible {
+	outline: 2px solid rgb(243 238 231 / 0.7);
+	outline-offset: 4px;
+}
+
+.deck__track {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.deck__slide {
+	flex: 0 0 100%;
+	scroll-snap-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding-inline: 0.5rem;
+	text-align: center;
+}
+
+.deck__title {
+	font-family: var(--font-serif);
+	font-variation-settings: normal;
+	font-weight: 500;
+	font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+	line-height: 1.15;
+	margin: 0;
+}
+
+.deck__detail {
+	font-family: var(--font-serif);
+	font-size: 1.05rem;
+	line-height: 1.5;
+	max-width: 42ch;
+	margin: 0 auto;
+	color: rgb(243 238 231 / 0.82);
+}
+
+.deck__nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem;
+	margin-block-start: 1.75rem;
+}
+
+.deck__arrow {
+	display: inline-grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 999px;
+	border: 1px solid rgb(243 238 231 / 0.35);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+
+.deck__arrow:hover {
+	border-color: rgb(243 238 231 / 0.7);
+	background: rgb(243 238 231 / 0.08);
+}
+
+.deck__arrow:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.deck__arrow:focus-visible {
+	outline: 2px solid rgb(243 238 231 / 0.7);
+	outline-offset: 3px;
+}
+
+.deck__dots {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.deck__dot {
+	width: 0.5rem;
+	height: 0.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: rgb(243 238 231 / 0.3);
+	cursor: pointer;
+	transition: width 0.3s ease, background 0.3s ease;
+}
+
+.deck__dot[aria-current="true"] {
+	width: 1.5rem;
+	background: rgb(243 238 231 / 0.9);
+}
+
+.deck__dot:focus-visible {
+	outline: 2px solid rgb(243 238 231 / 0.7);
+	outline-offset: 3px;
 }
 
 @media (min-width: 48rem) {
-	.practice__grid {
-		grid-template-columns: 1fr 1fr;
-		gap: 4rem;
+	.deck {
+		max-width: 40rem;
+		margin-inline: auto;
 	}
 }
 
@@ -926,11 +1026,22 @@ body:has(.home) header {
 }
 
 /* --- Origins (night) --- */
-.panel__content.note {
-	max-width: none;
+.origins {
+	color: #f3eee7;
+	background: linear-gradient(180deg, #221c30 0%, #16131d 100%);
 }
 
-.panel--night .credits {
+.origins__inner {
+	max-width: var(--page-wide);
+}
+
+.origins a[href] {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.origins .credits {
 	list-style: none;
 	color: rgb(245 240 233 / 0.72);
 }
@@ -970,8 +1081,12 @@ body:has(.home) footer a[href]:hover {
 		background: linear-gradient(180deg, #2c2738 0%, #241f2e 100%);
 	}
 
+	.what {
+		background: linear-gradient(180deg, #241f2e 0%, #231e2d 100%);
+	}
+
 	.words {
-		background: linear-gradient(180deg, #241f2e 0%, #201a29 100%);
+		background: linear-gradient(180deg, #231e2d 0%, #201a29 100%);
 	}
 
 	.practice {
@@ -991,8 +1106,7 @@ body:has(.home) footer a[href]:hover {
 /* Gentle scroll-in, CSS-only, reduced-motion safe */
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) {
-		.section:not(.section--hero) .section__inner,
-		.panel__content {
+		.section:not(.section--hero) .section__inner {
 			animation: section-reveal linear both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 42%;
