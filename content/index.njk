@@ -64,7 +64,12 @@ eleventyNavigation:
 			</div>
 			<div class="what__art" aria-hidden="true">
 				<svg class="sunmark" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-					<circle class="sunmark__glow" cx="180" cy="120" r="56" />
+					<defs>
+						<clipPath id="sunmark-sky">
+							<rect x="0" y="0" width="360" height="168" />
+						</clipPath>
+					</defs>
+					<circle class="sunmark__glow" cx="180" cy="120" r="56" clip-path="url(#sunmark-sky)" />
 					<circle class="sunmark__sun" cx="180" cy="120" r="30" />
 					<line class="sunmark__horizon" x1="28" y1="168" x2="332" y2="168" />
 				</svg>
@@ -77,15 +82,16 @@ eleventyNavigation:
 			<h2 id="words-title" class="section__eyebrow">Why those words</h2>
 			<div class="words__grid">
 				<div class="word">
-					<p class="word__name">Fugitive <span class="word__pron">/ˈfyo͞ojədiv/</span></p>
+					<h3 class="word__name">Fugitive <span class="word__pron">/ˈfyo͞ojədiv/</span></h3>
 					<p class="prose">The time. It means fleeting, passing, hard to keep: vanish, fade, evaporate, momentary. The setting sun is the image. Day is leaving, and the light keeps changing while it does. The window is the same length every day and never the same light twice.</p>
 				</div>
 				<div class="word">
-					<p class="word__name">Ground <span class="word__pron">/ground/</span></p>
+					<h3 class="word__name">Ground <span class="word__pron">/ground/</span></h3>
 					<p class="prose">The place. Soil, field, site, neighborhood, the spot you are actually standing. It is also a base: something to stand on while the light moves. The practice can happen anywhere. The ground is whatever ground you are on when the window opens.</p>
 				</div>
 				<div class="word">
-					<p class="prose words__together">Together they name a place that does not stay: a place in time. The shifting light marks where you are, that the moment will not hold, and that you are at the edge of day.</p>
+					<h3 class="word__name">Together</h3>
+					<p class="prose words__together">They name a place that does not stay: a place in time. The shifting light marks where you are, that the moment will not hold, and that you are at the edge of day.</p>
 				</div>
 			</div>
 		</div>
@@ -101,28 +107,28 @@ eleventyNavigation:
 			<div class="deck" data-deck>
 				<div class="deck__stage" aria-hidden="true">
 					<svg class="solar" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<line class="solar__baseline" x1="24" y1="212" x2="336" y2="212" />
-						<path class="solar__arc" pathLength="1" d="M46 80 C 104 112, 176 150, 288 196" />
-						<rect class="solar__card" data-solar-card x="66" y="150" width="228" height="86" rx="16" />
-						<rect class="solar__line solar__line--1" x="84" y="186" width="176" height="8" rx="4" />
-						<rect class="solar__line solar__line--2" x="84" y="202" width="204" height="8" rx="4" />
-						<rect class="solar__line solar__line--3" x="84" y="218" width="132" height="8" rx="4" />
+						<line class="solar__baseline" x1="24" y1="180" x2="336" y2="180" />
+						<path class="solar__arc" pathLength="1" d="M46 48 C 104 80, 176 118, 288 164" />
+						<rect class="solar__card" data-solar-card x="43.2" y="66.4" width="273.6" height="103.2" rx="19.2" />
+						<rect class="solar__line solar__line--1" x="64.8" y="109.6" width="211.2" height="9.6" rx="4.8" />
+						<rect class="solar__line solar__line--2" x="64.8" y="128.8" width="244.8" height="9.6" rx="4.8" />
+						<rect class="solar__line solar__line--3" x="64.8" y="148" width="158.4" height="9.6" rx="4.8" />
 						<g class="solar__lock" data-solar-lock>
-							<rect x="115" y="190" width="26" height="5" rx="2.5" />
-							<rect x="115" y="201" width="34" height="5" rx="2.5" />
-							<rect x="163" y="190" width="26" height="5" rx="2.5" />
-							<rect x="163" y="201" width="34" height="5" rx="2.5" />
-							<rect x="211" y="190" width="26" height="5" rx="2.5" />
-							<rect x="211" y="201" width="34" height="5" rx="2.5" />
+							<rect x="102" y="126.4" width="31.2" height="6" rx="3" />
+							<rect x="102" y="139.6" width="40.8" height="6" rx="3" />
+							<rect x="159.6" y="126.4" width="31.2" height="6" rx="3" />
+							<rect x="159.6" y="139.6" width="40.8" height="6" rx="3" />
+							<rect x="217.2" y="126.4" width="31.2" height="6" rx="3" />
+							<rect x="217.2" y="139.6" width="40.8" height="6" rx="3" />
 						</g>
 						<g class="solar__reminder" data-solar-reminder>
-							<rect x="143" y="138" width="92" height="5" rx="2.5" />
-							<rect x="143" y="149" width="64" height="5" rx="2.5" />
+							<rect x="135.6" y="64" width="110.4" height="6" rx="3" />
+							<rect x="135.6" y="77.2" width="76.8" height="6" rx="3" />
 						</g>
-						<circle class="solar__glow" cx="176" cy="150" r="30" />
-						<circle class="solar__dot solar__dot--1" cx="46" cy="80" r="5" />
-						<circle class="solar__dot solar__dot--2" cx="104" cy="112" r="7.5" />
-						<circle class="solar__sun" cx="176" cy="150" r="17" />
+						<circle class="solar__glow" cx="176" cy="118" r="30" />
+						<circle class="solar__dot solar__dot--1" cx="46" cy="48" r="5" />
+						<circle class="solar__dot solar__dot--2" cx="104" cy="80" r="7.5" />
+						<circle class="solar__sun" cx="176" cy="118" r="17" />
 						<rect class="solar__mark" data-solar-mark x="-14" y="-14" width="28" height="28" rx="14" />
 					</svg>
 				</div>

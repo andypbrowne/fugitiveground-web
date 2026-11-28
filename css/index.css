@@ -762,12 +762,14 @@ body:has(.home) header {
 }
 
 .sunmark__glow {
-	fill: #f6b24a;
+	fill:#fddb6d;
+	/* fill: #f6b24a; */
 	opacity: 0.24;
 }
 
 .sunmark__sun {
-	fill: #ef9f2b;
+	/* fill: #ef9f2b; */
+	fill: #fddb6d;
 }
 
 .sunmark__horizon {
