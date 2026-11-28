@@ -30,10 +30,11 @@ if (deck) {
 	const STEPS = 4;
 	const HERO = { x: 176, y: 150 };
 
-	// Where the morphing mark lives at each stage, and the scale of its 28×28 box.
-	const ARC = { x: 288, y: 196, sx: 1, sy: 1 };
-	const RULE = { x: 104, y: 172, sx: 40 / 28, sy: 8 / 28 };
-	const DOT = { x: 129, y: 146, sx: 8 / 28, sy: 8 / 28 };
+	// Where the morphing mark lives, and its real rounded-rect size.
+	// Scaling the circle used to squash it into an oval on the note.
+	const ARC = { x: 288, y: 196, w: 28, h: 28, rx: 14 };
+	const RULE = { x: 104, y: 172, w: 40, h: 8, rx: 2 };
+	const DOT = { x: 129, y: 146, w: 8, h: 8, rx: 4 };
 
 	// The daylight dots: where they settle, and how visible they are.
 	const DOT1 = { x: 46, y: 80, o: 0.4 };
@@ -48,9 +49,12 @@ if (deck) {
 	const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 	const lerp = (a, b, t) => a + (b - a) * t;
 
-	function moveMark(cx, cy, sx, sy) {
-		// The mark's box is centred on its own origin, so translate then scale.
-		el.mark.style.transform = `translate(${cx}px, ${cy}px) scale(${sx}, ${sy})`;
+	function moveMark(cx, cy, w, h, rx) {
+		el.mark.setAttribute("x", (cx - w / 2).toFixed(2));
+		el.mark.setAttribute("y", (cy - h / 2).toFixed(2));
+		el.mark.setAttribute("width", w.toFixed(2));
+		el.mark.setAttribute("height", h.toFixed(2));
+		el.mark.setAttribute("rx", rx.toFixed(2));
 	}
 
 	function render(progress) {
@@ -86,20 +90,23 @@ if (deck) {
 			moveMark(
 				lerp(RULE.x, DOT.x, prompt),
 				lerp(RULE.y, DOT.y, prompt),
-				lerp(RULE.sx, DOT.sx, prompt),
-				lerp(RULE.sy, DOT.sy, prompt),
+				lerp(RULE.w, DOT.w, prompt),
+				lerp(RULE.h, DOT.h, prompt),
+				lerp(RULE.rx, DOT.rx, prompt),
 			);
 			el.mark.style.opacity = 1;
 		} else if (after > 0) {
 			moveMark(
 				lerp(ARC.x, RULE.x, after),
 				lerp(ARC.y, RULE.y, after),
-				lerp(ARC.sx, RULE.sx, after),
-				lerp(ARC.sy, RULE.sy, after),
+				lerp(ARC.w, RULE.w, after),
+				lerp(ARC.h, RULE.h, after),
+				lerp(ARC.rx, RULE.rx, after),
 			);
 			el.mark.style.opacity = 1;
 		} else {
-			moveMark(lerp(HERO.x, ARC.x, solar), lerp(HERO.y, ARC.y, solar), 0.5 + 0.5 * solar, 0.5 + 0.5 * solar);
+			const size = lerp(14, ARC.w, solar);
+			moveMark(lerp(HERO.x, ARC.x, solar), lerp(HERO.y, ARC.y, solar), size, size, size / 2);
 			el.mark.style.opacity = solar;
 		}
 

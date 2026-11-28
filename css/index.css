@@ -849,7 +849,7 @@ body:has(.home) header {
 }
 
 .solar {
-	width: min(82%, 23rem);
+	width: min(100%, 30rem);
 	height: auto;
 	overflow: visible;
 }
@@ -891,9 +891,7 @@ body:has(.home) header {
 /* The brand mark: the sunset dot that becomes the note rule, then the reminder */
 .solar__mark {
 	fill: #ed2125;
-	transform-box: fill-box;
-	transform-origin: center;
-	transform: translate(288px, 196px);
+	opacity: 0;
 }
 
 /* The journal note (record step), hidden until the morph writes it in */
@@ -955,7 +953,7 @@ body:has(.home) header {
 
 .deck__stage {
 	display: flex;
-	justify-content: center;
+	justify-content: flex-start;
 	align-items: center;
 }
 
