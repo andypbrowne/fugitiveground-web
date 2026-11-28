@@ -773,7 +773,8 @@ body:has(.home) header {
 }
 
 .sunmark__horizon {
-	stroke: currentColor;
+	/* stroke: currentColor; */
+	stroke: #6b5d4b;
 	stroke-opacity: 0.2;
 	stroke-width: 1.5;
 	stroke-linecap: round;

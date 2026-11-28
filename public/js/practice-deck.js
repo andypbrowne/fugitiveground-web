@@ -33,7 +33,7 @@ if (deck) {
 	// Where the morphing mark lives, and its real rounded-rect size.
 	// Scaling the circle used to squash it into an oval on the note.
 	const ARC = { x: 288, y: 164, w: 28, h: 28, rx: 14 };
-	const RULE = { x: 88.8, y: 92.8, w: 48, h: 9.6, rx: 2.4 };
+	const RULE = { x: 81.6, y: 88, w: 48, h: 9.6, rx: 2.4 };
 	const DOT = { x: 118.8, y: 73.6, w: 9.6, h: 9.6, rx: 4.8 };
 
 	// The daylight dots: where they settle, and how visible they are.
@@ -41,7 +41,7 @@ if (deck) {
 	const DOT2 = { x: 104, y: 80, o: 0.72 };
 
 	// The card morphs from the note to the smaller, brand-red lock card.
-	const NOTE_CARD = { x: 43.2, y: 66.4, w: 273.6, h: 103.2, rx: 19.2 };
+	const NOTE_CARD = { x: 29.6, y: 55.2, w: 300.8, h: 125.6, rx: 22 };
 	const LOCK_CARD = { x: 82.8, y: 109.6, w: 194.4, h: 62.4, rx: 16.8 };
 	const WASH = [243, 238, 231];
 	const BRAND = [237, 33, 37];
