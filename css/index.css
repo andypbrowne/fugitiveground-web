@@ -698,7 +698,7 @@ body:has(.home) header {
 /* --- Hero (daylight) --- */
 .section--hero {
 	color: var(--color-ink);
-	background: linear-gradient(180deg, #f8f5f0 0%, #f1e6d6 100%);
+	background: linear-gradient(180deg, #f8f5f0 0%, #f4efe8 100%);
 }
 
 .hero__inner {
@@ -740,7 +740,7 @@ body:has(.home) header {
 /* --- What it is (late day, the lone sun) --- */
 .what {
 	color: var(--color-ink);
-	background: linear-gradient(180deg, #f6efe3 0%, #f1e6d6 100%);
+	background: linear-gradient(180deg, #e7d4ba 0%, #dec6a6 100%);
 }
 
 .what__grid {
@@ -787,7 +787,7 @@ body:has(.home) header {
 /* --- Fugitive / Ground (golden hour) --- */
 .words {
 	color: var(--color-ink);
-	background: linear-gradient(180deg, #f1e6d6 0%, #ecd5bd 100%);
+	background: linear-gradient(180deg, #e2a64c 0%, #d4943e 100%);
 }
 
 .words .section__inner {
@@ -1121,15 +1121,15 @@ body:has(.home) footer a[href]:hover {
 /* Dusk palette shifts darker in dark mode */
 @media (prefers-color-scheme: dark) {
 	.section--hero {
-		background: linear-gradient(180deg, #2c2738 0%, #241f2e 100%);
+		background: linear-gradient(180deg, #2c2738 0%, #262230 100%);
 	}
 
 	.what {
-		background: linear-gradient(180deg, #241f2e 0%, #231e2d 100%);
+		background: linear-gradient(180deg, #3c322b 0%, #332b25 100%);
 	}
 
 	.words {
-		background: linear-gradient(180deg, #231e2d 0%, #201a29 100%);
+		background: linear-gradient(180deg, #6b4e32 0%, #5a4028 100%);
 	}
 
 	.practice {
